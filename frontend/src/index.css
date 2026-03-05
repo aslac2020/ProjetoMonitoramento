@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-vespa-yellow: #FACC15;
+  --color-vespa-black: #111111;
+  --color-vespa-dark: #0B0B0F;
+  --color-vespa-card: #18181B;
+}
+
+@layer base {
+  body {
+    @apply bg-vespa-dark text-white antialiased;
+  }
+}
+
+@layer components {
+  .vespa-card {
+    @apply bg-vespa-card border border-white/5 rounded-3xl shadow-2xl;
+  }
+  
+  .vespa-btn-primary {
+    @apply bg-vespa-yellow text-vespa-black font-black uppercase tracking-tighter py-4 px-6 rounded-2xl flex items-center justify-center gap-2 hover:bg-white transition-all duration-300 active:scale-95 shadow-[0_0_20px_rgba(250,204,21,0.2)];
+  }
+
+  .vespa-btn-secondary {
+    @apply bg-zinc-800 text-white font-black uppercase tracking-tighter py-4 px-6 rounded-2xl flex items-center justify-center gap-2 hover:bg-zinc-700 transition-all duration-300 active:scale-95;
+  }
+
+  .vespa-btn-danger {
+    @apply bg-red-600 text-white font-black uppercase tracking-tighter py-4 px-6 rounded-2xl flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-300 active:scale-95 shadow-[0_0_20px_rgba(220,38,38,0.2)];
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest;
+  }
+  
+  .status-pendente { @apply bg-zinc-800 text-zinc-400; }
+  .status-confirmado { @apply bg-blue-500/10 text-blue-500 border border-blue-500/20; }
+  .status-embarcado { @apply bg-vespa-yellow/10 text-vespa-yellow border border-vespa-yellow/20; }
+  .status-ausente { @apply bg-red-500/10 text-red-500 border border-red-500/20; }
+  .status-entregue { @apply bg-emerald-500/10 text-emerald-500 border border-emerald-500/20; }
+}

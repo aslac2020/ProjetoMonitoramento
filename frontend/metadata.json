@@ -1,0 +1,5 @@
+{
+  "name": "VESPA",
+  "description": "Real-time school van tracking system for drivers and parents using Supabase.",
+  "requestFramePermissions": ["geolocation"]
+}
